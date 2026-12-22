@@ -1,0 +1,18 @@
+{
+  "title": "MASSOL Stéphane",
+  "description": "Allows employees to easily log and track their work hours, improving time management and payroll accuracy for businesses and teams.",
+  "language": "fr",
+  "robots": {
+    "index": false
+  },
+  "icons": {
+    "icon": "/.figma/make/favicon.png"
+  },
+  "openGraph": {
+    "image": "/.figma/make/social-image.png"
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
