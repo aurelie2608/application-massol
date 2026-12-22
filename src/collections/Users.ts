@@ -1,5 +1,13 @@
 import type { Access, CollectionConfig, FieldAccess } from 'payload'
 
+const isPayloadAdmin = (user: unknown): boolean =>
+  Boolean(
+    user &&
+      typeof user === 'object' &&
+      'collection' in user &&
+      (user as { collection?: string }).collection === 'admins',
+  )
+
 const isAppUser = (user: unknown): user is { collection: 'users'; id: string; role?: string } =>
   Boolean(
     user &&
@@ -9,9 +17,10 @@ const isAppUser = (user: unknown): user is { collection: 'users'; id: string; ro
   )
 
 const isAdministrator = (user: unknown) =>
-  isAppUser(user) && user.role === 'administrator'
+  isPayloadAdmin(user) || (isAppUser(user) && user.role === 'administrator')
 
 const selfOrAdministrator: Access = ({ req, id }) => {
+  if (isPayloadAdmin(req.user)) return true
   if (!isAppUser(req.user)) return false
   return isAdministrator(req.user) || req.user.id === id
 }
@@ -26,7 +35,7 @@ export const Users: CollectionConfig = {
     plural: 'Employés',
   },
   admin: {
-    hidden: true,
+    hidden: false,
     useAsTitle: 'name',
   },
   auth: {
@@ -35,9 +44,9 @@ export const Users: CollectionConfig = {
     tokenExpiration: 12 * 60 * 60,
   },
   access: {
-    admin: () => false,
-    create: () => false,
-    delete: () => false,
+    admin: ({ req }) => isPayloadAdmin(req.user),
+    create: ({ req }) => isPayloadAdmin(req.user),
+    delete: ({ req }) => isPayloadAdmin(req.user),
     read: selfOrAdministrator,
     update: selfOrAdministrator,
   },
