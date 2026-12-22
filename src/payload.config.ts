@@ -32,7 +32,8 @@ export default buildConfig({
   },
   editor: lexicalEditor(),
   db: postgresAdapter({
-    push:true,
+    schemaName: 'payload',
+    push: true,
     pool: {
       connectionString: process.env.DATABASE_URI || '',
     },
