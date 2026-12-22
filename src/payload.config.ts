@@ -32,6 +32,7 @@ export default buildConfig({
   },
   editor: lexicalEditor(),
   db: postgresAdapter({
+    push:true,
     pool: {
       connectionString: process.env.DATABASE_URI || '',
     },
