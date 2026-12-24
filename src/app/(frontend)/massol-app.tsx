@@ -73,8 +73,9 @@ function formatMinutes(minutes: number) {
 }
 
 function CompanyIdentity({ compact = false }: { compact?: boolean }) {
+  const cls = compact ? 'company-identity compact' : 'company-identity'
   return (
-    
+    <div className={cls}>
       <div className="company-image">
         <img
           src="/images/massol-garage.png"
