@@ -21,10 +21,11 @@ const googleAnalyticsId = sanitizeHtmlAttribute(
 
 export const metadata: Metadata = {
   title: 'SARL MASSOL Stéphane',
-  description: 'Application de gestion des heures',
+  description: 'Gestion du temps - SARL MASSOL Stéphane',
   icons: {
-    icon: '/images/logo.png',
-    apple: '/images/logo.png',
+    icon: '/images/photo-icone.png',
+    shortcut: '/images/photo-icone.png',
+    apple: '/images/photo-icone.png',
   },
 }
 export default function RootLayout({
