@@ -74,14 +74,14 @@ function formatMinutes(minutes: number) {
 
 function CompanyIdentity({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="company-image">
-  <img
-    src="/images/massol-garage.png"
-    alt="Machine agricole dans l'atelier MASSOL"
-    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-  />
-</div>
-
+    
+      <div className="company-image">
+        <img
+          src="/images/massol-garage.png"
+          alt="Machine agricole dans l'atelier MASSOL"
+          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+        />
+      </div>
       <h1>
         SARL MASSOL <strong>Stéphane</strong>
       </h1>
