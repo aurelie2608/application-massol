@@ -87,7 +87,55 @@ function CompanyIdentity({ compact = false }: { compact?: boolean }) {
         }}
       >
         <svg viewBox="0 0 140 140" width="108" height="108" role="img" aria-label="Logo SARL Massol Stéphane">
-          {/* ... le reste de votre SVG reste identique ... */}
+          <defs>
+            <mask id="massol-logo-cutout">
+              <rect x="0" y="0" width="140" height="140" fill="white" />
+              <circle cx="84" cy="72" r="7.5" fill="black" />
+              <circle cx="44" cy="74" r="5" fill="black" />
+              <line x1="42" y1="59" x2="62" y2="59" stroke="black" strokeWidth="2.2" strokeLinecap="round" />
+              <line x1="104" y1="65" x2="115" y2="68" stroke="black" strokeWidth="1.6" />
+            </mask>
+          </defs>
+
+          <rect x="6" y="6" width="128" height="128" rx="28" fill="transparent" stroke="#24472E" strokeWidth="4.5" />
+          <rect x="13" y="13" width="114" height="114" rx="22" fill="none" stroke="#24472E" strokeWidth="1.2" strokeOpacity="0.35" />
+
+          <rect x="73" y="25" width="7" height="5" rx="2" fill="#D97706" />
+          <line x1="76.5" y1="30" x2="76.5" y2="33" stroke="#24472E" strokeWidth="2.5" />
+
+          <path d="M26 54 Q45 31 68 38 L66 44 Q47 38 32 58 Z" fill="#24472E" />
+          <path d="M22 57 L32 51 L34 59 Z" fill="#24472E" />
+
+          <path d="M62 52 V37 L59 34" fill="none" stroke="#24472E" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+
+          <path d="M68 34 H90 L97 53 H68 Z" fill="transparent" stroke="#24472E" strokeWidth="3.5" strokeLinejoin="round" />
+          <line x1="81" y1="34" x2="83" y2="53" stroke="#24472E" strokeWidth="2" />
+
+          <g mask="url(#massol-logo-cutout)">
+            <path d="M35 53 H99 L104 68 H32 Z" fill="#24472E" />
+            <path d="M101 59 L120 71 H99 Z" fill="#24472E" />
+            <circle cx="84" cy="72" r="14" fill="#24472E" />
+            <circle cx="44" cy="74" r="10.5" fill="#24472E" />
+          </g>
+
+          <circle cx="84" cy="72" r="3" fill="#24472E" />
+          <circle cx="44" cy="74" r="2" fill="#24472E" />
+
+          <path d="M24 92 Q70 84 116 92" fill="none" stroke="#24472E" strokeWidth="3.2" strokeLinecap="round" />
+          <path d="M34 98 Q70 92 106 98" fill="none" stroke="#537A42" strokeWidth="2" strokeLinecap="round" />
+
+          <text
+            x="70"
+            y="119"
+            textAnchor="middle"
+            fontFamily="Arial, Helvetica, sans-serif"
+            fontSize="22"
+            fontWeight="900"
+            letterSpacing="4"
+            fill="#24472E"
+          >
+            MS
+          </text>
         </svg>
       </div>
       <h1>
