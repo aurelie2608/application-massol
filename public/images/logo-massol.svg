@@ -1,28 +1,15 @@
 <svg xmlns="http://w3.org" viewBox="0 0 120 120" width="90" height="90" role="img" aria-label="Logo SARL Massol Stéphane">
-  <!-- Cadre badge épuré -->
   <rect x="4" y="4" width="112" height="112" rx="24" fill="none" stroke="#24472E" stroke-width="4"/>
-  
-  <!-- Silhouette stylisée d'ensileuse / engin agricole -->
   <g fill="#24472E">
-    <!-- Goulotte d'éjection -->
     <path d="M22 46 Q38 30 58 34 L56 39 Q40 36 27 49 Z"/>
-    <!-- Cabine vitrée -->
     <path d="M58 32 H76 L82 48 H58 Z" fill="none" stroke="#24472E" stroke-width="3.5" stroke-linejoin="round"/>
-    <!-- Capot moteur -->
     <path d="M30 48 H84 L88 60 H28 Z"/>
-    <!-- Bec cueilleur avant -->
     <path d="M86 54 L102 64 H84 Z"/>
-    <!-- Grande roue motrice avant -->
     <circle cx="72" cy="63" r="11" fill="#24472E"/>
     <circle cx="72" cy="63" r="4.5" fill="#DCE8C8"/>
-    <!-- Roue arrière -->
     <circle cx="38" cy="65" r="8.5" fill="#24472E"/>
     <circle cx="38" cy="65" r="3.5" fill="#DCE8C8"/>
   </g>
-
-  <!-- Sillon de champ -->
   <path d="M20 79 Q60 73 100 79" fill="none" stroke="#24472E" stroke-width="3" stroke-linecap="round"/>
-
-  <!-- Initiales MS -->
   <text x="60" y="103" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="800" letter-spacing="3" fill="#24472E">MS</text>
 </svg>
