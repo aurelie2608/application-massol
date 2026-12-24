@@ -71,26 +71,64 @@ function formatMinutes(minutes: number) {
   const rest = minutes % 60
   return `${hours} h ${String(rest).padStart(2, '0')}`
 }
-
 function CompanyIdentity({ compact = false }: { compact?: boolean }) {
   const cls = compact ? 'company-identity compact' : 'company-identity'
   return (
     <div className={cls}>
       <div className="company-image" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <svg viewBox="0 0 120 120" width="90" height="90" role="img" aria-label="Logo SARL Massol Stéphane">
-          <rect x="4" y="4" width="112" height="112" rx="24" fill="none" stroke="#24472E" strokeWidth="4" />
-          <g fill="#24472E">
-            <path d="M22 46 Q38 30 58 34 L56 39 Q40 36 27 49 Z" />
-            <path d="M58 32 H76 L82 48 H58 Z" fill="none" stroke="#24472E" strokeWidth="3.5" strokeLinejoin="round" />
-            <path d="M30 48 H84 L88 60 H28 Z" />
-            <path d="M86 54 L102 64 H84 Z" />
-            <circle cx="72" cy="63" r="11" fill="#24472E" />
-            <circle cx="72" cy="63" r="4.5" fill="#DCE8C8" />
-            <circle cx="38" cy="65" r="8.5" fill="#24472E" />
-            <circle cx="38" cy="65" r="3.5" fill="#DCE8C8" />
-          </g>
-          <path d="M20 79 Q60 73 100 79" fill="none" stroke="#24472E" strokeWidth="3" strokeLinecap="round" />
-          <text x="60" y="103" textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontSize="22" fontWeight="800" letterSpacing="3" fill="#24472E">
+        <svg viewBox="0 0 140 140" width="108" height="108" role="img" aria-label="Logo SARL Massol Stéphane">
+          {/* Fond subtil et double cadre badge */}
+          <rect x="6" y="6" width="128" height="128" rx="28" fill="#E8F1D4" stroke="#24472E" strokeWidth="4.5" />
+          <rect x="13" y="13" width="114" height="114" rx="22" fill="none" stroke="#24472E" strokeWidth="1.2" strokeOpacity="0.35" />
+
+          {/* Gyrophare sur le toit */}
+          <rect x="73" y="25" width="7" height="5" rx="2" fill="#D97706" />
+          <line x1="76.5" y1="30" x2="76.5" y2="33" stroke="#24472E" strokeWidth="2.5" />
+
+          {/* Silo / Goulotte d'éjection courbée */}
+          <path d="M26 54 Q45 31 68 38 L66 44 Q47 38 32 58 Z" fill="#24472E" />
+          <path d="M22 57 L32 51 L34 59 Z" fill="#24472E" />
+
+          {/* Pot d'échappement */}
+          <path d="M62 52 V37 L59 34" fill="none" stroke="#24472E" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+
+          {/* Cabine panoramique */}
+          <path d="M68 34 H90 L97 53 H68 Z" fill="#DCE8C8" stroke="#24472E" strokeWidth="3.5" strokeLinejoin="round" />
+          <line x1="81" y1="34" x2="83" y2="53" stroke="#24472E" strokeWidth="2" />
+
+          {/* Châssis et capot moteur */}
+          <path d="M35 53 H99 L104 68 H32 Z" fill="#24472E" />
+          <line x1="42" y1="59" x2="62" y2="59" stroke="#DCE8C8" strokeWidth="2" strokeLinecap="round" />
+
+          {/* Bec cueilleur / barre de coupe avant */}
+          <path d="M101 59 L120 71 H99 Z" fill="#24472E" />
+          <line x1="104" y1="65" x2="115" y2="68" stroke="#DCE8C8" strokeWidth="1.5" />
+
+          {/* Grande roue motrice avant */}
+          <circle cx="84" cy="72" r="14" fill="#24472E" />
+          <circle cx="84" cy="72" r="7.5" fill="#DCE8C8" />
+          <circle cx="84" cy="72" r="3" fill="#24472E" />
+
+          {/* Roue directrice arrière */}
+          <circle cx="44" cy="74" r="10.5" fill="#24472E" />
+          <circle cx="44" cy="74" r="5" fill="#DCE8C8" />
+          <circle cx="44" cy="74" r="2" fill="#24472E" />
+
+          {/* Doubles sillons de champ */}
+          <path d="M24 92 Q70 84 116 92" fill="none" stroke="#24472E" strokeWidth="3.2" strokeLinecap="round" />
+          <path d="M34 98 Q70 92 106 98" fill="none" stroke="#537A42" strokeWidth="2" strokeLinecap="round" />
+
+          {/* Monogramme MS */}
+          <text
+            x="70"
+            y="119"
+            textAnchor="middle"
+            fontFamily="Arial, Helvetica, sans-serif"
+            fontSize="22"
+            fontWeight="900"
+            letterSpacing="4"
+            fill="#24472E"
+          >
             MS
           </text>
         </svg>
@@ -101,6 +139,7 @@ function CompanyIdentity({ compact = false }: { compact?: boolean }) {
     </div>
   )
 }
+
 
 function LoginPage({ onSuccess }: { onSuccess: () => void }) {
   const [name, setName] = useState('')
