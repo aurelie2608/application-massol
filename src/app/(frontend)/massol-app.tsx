@@ -76,12 +76,24 @@ function CompanyIdentity({ compact = false }: { compact?: boolean }) {
   const cls = compact ? 'company-identity compact' : 'company-identity'
   return (
     <div className={cls}>
-      <div className="company-image">
-        <img
-          src="/images/logo-massol.svg"
-          alt="Machine agricole dans l'atelier MASSOL"
-          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-        />
+      <div className="company-image" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <svg viewBox="0 0 120 120" width="90" height="90" role="img" aria-label="Logo SARL Massol Stéphane">
+          <rect x="4" y="4" width="112" height="112" rx="24" fill="none" stroke="#24472E" strokeWidth="4" />
+          <g fill="#24472E">
+            <path d="M22 46 Q38 30 58 34 L56 39 Q40 36 27 49 Z" />
+            <path d="M58 32 H76 L82 48 H58 Z" fill="none" stroke="#24472E" strokeWidth="3.5" strokeLinejoin="round" />
+            <path d="M30 48 H84 L88 60 H28 Z" />
+            <path d="M86 54 L102 64 H84 Z" />
+            <circle cx="72" cy="63" r="11" fill="#24472E" />
+            <circle cx="72" cy="63" r="4.5" fill="#DCE8C8" />
+            <circle cx="38" cy="65" r="8.5" fill="#24472E" />
+            <circle cx="38" cy="65" r="3.5" fill="#DCE8C8" />
+          </g>
+          <path d="M20 79 Q60 73 100 79" fill="none" stroke="#24472E" strokeWidth="3" strokeLinecap="round" />
+          <text x="60" y="103" textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontSize="22" fontWeight="800" letterSpacing="3" fill="#24472E">
+            MS
+          </text>
+        </svg>
       </div>
       <h1>
         SARL MASSOL <strong>Stéphane</strong>
