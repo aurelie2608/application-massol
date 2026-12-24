@@ -20,29 +20,13 @@ const googleAnalyticsId = sanitizeHtmlAttribute(
 )
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
-  ),
-  title,
-  description,
-  robots:
-    makeSiteSettings.robots?.index === false
-      ? { follow: false, index: false }
-      : undefined,
-  icons: favicon ? { icon: favicon } : undefined,
-  openGraph: {
-    title,
-    description,
-    images: socialImage ? [socialImage] : undefined,
+  title: 'SARL MASSOL Stéphane',
+  description: 'Application de gestion des heures',
+  icons: {
+    icon: '/images/logo.png',
+    apple: '/images/logo.png',
   },
-  twitter: socialImage
-    ? {
-        card: "summary_large_image",
-        images: [socialImage],
-      }
-    : undefined,
 }
-
 export default function RootLayout({
   children,
 }: {
