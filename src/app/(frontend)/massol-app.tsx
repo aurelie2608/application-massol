@@ -78,7 +78,7 @@ function CompanyIdentity({ compact = false }: { compact?: boolean }) {
     <div className={cls}>
       <div className="company-image">
         <img
-          src="/images/massol-garage.png"
+          src="/images/logo-massol.svg"
           alt="Machine agricole dans l'atelier MASSOL"
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
         />
