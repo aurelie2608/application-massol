@@ -145,6 +145,7 @@ function LoginPage({ onSuccess }: { onSuccess: () => void }) {
   const [name, setName] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
+  const [forgotOpen, setForgotOpen] = useState(false)
   const [error, setError] = useState('')
   const [pending, startTransition] = useTransition()
 
@@ -210,6 +211,40 @@ function LoginPage({ onSuccess }: { onSuccess: () => void }) {
               </button>
             </div>
           </label>
+          <div style={{ textAlign: 'right', marginTop: '-6px', marginBottom: '8px' }}>
+            <button
+              type="button"
+              onClick={() => setForgotOpen(!forgotOpen)}
+              style={{
+                background: 'none',
+                border: 'none',
+                padding: 0,
+                color: '#24472E',
+                fontSize: '0.88rem',
+                fontWeight: 600,
+                textDecoration: 'underline',
+                cursor: 'pointer',
+              }}
+            >
+              Mot de passe oublié ?
+            </button>
+          </div>
+
+          {forgotOpen && (
+            <p
+              style={{
+                background: '#f2f7f3',
+                border: '1px solid #c8dacb',
+                borderRadius: '10px',
+                padding: '10px 12px',
+                fontSize: '0.88rem',
+                color: '#24472E',
+                marginBottom: '12px',
+              }}
+            >
+              Contactez votre administrateur (<strong>Stéphane Massol</strong>) afin qu’il réinitialise votre mot de passe temporaire.
+            </p>
+          )}
 
           
           {error && <p className="form-error" role="alert">{error}</p>}
