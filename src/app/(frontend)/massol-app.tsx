@@ -166,9 +166,7 @@ function LoginPage({ onSuccess }: { onSuccess: () => void }) {
       <section className="login-visual">
         <CompanyIdentity />
         <div className="login-message">
-          <span>GESTION DU TEMPS</span>
-          <p>Saisissez vos heures et suivez vos activités depuis un espace unique et sécurisé.</p>
-        </div>
+                </div>
       </section>
       <section className="login-panel">
         <form className="login-card" onSubmit={submit}>
