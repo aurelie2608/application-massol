@@ -52,11 +52,23 @@ const icons = {
       <path d="M12 5v14M5 12h14" stroke="currentColor" strokeLinecap="round" strokeWidth="2" />
     </Icon>
   ),
-  close: (
+   close: (
     <Icon>
       <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8" />
     </Icon>
   ),
+  eye: (
+    <Icon>
+      <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" stroke="currentColor" strokeWidth="1.8" />
+      <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.8" />
+    </Icon>
+  ),
+  eyeOff: (
+    <Icon>
+      <path d="M3 3l18 18M10.5 6.2A10.6 10.6 0 0 1 12 6c6.5 0 10 6 10 6a17.5 17.5 0 0 1-4.2 4.7M6.6 6.6A17.3 17.3 0 0 0 2 12s3.5 6 10 6c1.8 0 3.4-.4 4.8-1.1" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8" />
+    </Icon>
+  ),
+
 }
 
 function todayValue() {
@@ -132,6 +144,7 @@ function CompanyIdentity({ compact = false }: { compact?: boolean }) {
 function LoginPage({ onSuccess }: { onSuccess: () => void }) {
   const [name, setName] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [pending, startTransition] = useTransition()
 
@@ -163,17 +176,42 @@ function LoginPage({ onSuccess }: { onSuccess: () => void }) {
               {EMPLOYEE_NAMES.map((employee) => <option key={employee}>{employee}</option>)}
             </select>
           </label>
-          <label>
+                  <label>
             Mot de passe
-            <input
-              required
-              autoComplete="current-password"
-              type="password"
-              placeholder="Votre mot de passe"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-            />
+            <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+              <input
+                required
+                autoComplete="current-password"
+                type={showPassword ? 'text' : 'password'}
+                placeholder="Votre mot de passe"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                style={{ width: '100%', paddingRight: '42px' }}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+                style={{
+                  position: 'absolute',
+                  right: '10px',
+                  background: 'transparent',
+                  border: 'none',
+                  padding: '4px',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  color: 'inherit',
+                  width: '28px',
+                  height: '28px',
+                }}
+              >
+                {showPassword ? icons.eyeOff : icons.eye}
+              </button>
+            </div>
           </label>
+
+          
           {error && <p className="form-error" role="alert">{error}</p>}
           <button className="primary-button" disabled={pending} type="submit">
             {pending ? 'Connexion…' : 'Accéder à mon espace'}
